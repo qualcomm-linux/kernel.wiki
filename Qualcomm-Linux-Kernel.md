@@ -9,11 +9,11 @@
 
 | Repository                                      | Details  | 
 | ----------------------------------------------- | -------- |
-| https://github.com/qualcomm-linux/kernel-topics | QLI Mainline kernel topic branches repository based on upstream kernel |
-| https://github.com/qualcomm-linux/kernel-config | QLI Mainline kernel topic branch config repository that enumerates all topic branches to be used for qcom-next |
-| https://github.com/qualcomm-linux/kmake-image   | Open Docker image for building kernel |
-| https://github.com/qualcomm-linux/kernel-checkers | Kernel checker project to run premerge (public) checks on kernel changes |
-| https://github.com/qualcomm-linux/automerge     | automerge tool to merge & prepare qcom-next from kernel topic branches     |
+| [kernel-topics](https://github.com/qualcomm-linux/kernel-topics)     | QLI Mainline kernel topic branches repository based on upstream kernel |
+| [kernel-config](https://github.com/qualcomm-linux/kernel-config)     | QLI Mainline kernel topic branch config repository that enumerates all topic branches to be used for qcom-next |
+| [kmake-image](https://github.com/qualcomm-linux/kmake-image)         | Open Docker image for building kernel |
+| [kernel-checkers](https://github.com/qualcomm-linux/kernel-checkers) | Kernel checker project to run premerge (public) checks on kernel changes |
+| [automerge](https://github.com/qualcomm-linux/automerge)             | automerge tool to merge & prepare qcom-next from kernel topic branches   |
 
 #### qcom-next workflow
 
