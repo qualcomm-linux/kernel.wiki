@@ -110,7 +110,72 @@ fastboot reboot
 ```
 
 ### Topic Branches
-TBD
+Topic branches can be dynamically added based on need. Request to add/delete/update topic branches can be made to [kernel-config](https://github.com/qualcomm-linux/kernel-config) repository.
+
+Raise a change in [qcom-next.conf](https://github.com/qualcomm-linux/kernel-config/blob/main/qcom-next.conf) for such requests.
+Current list of topic branches that [qcom-next.conf](https://github.com/qualcomm-linux/kernel-config/blob/main/qcom-next.conf) contains:
+```
+baseline                   git@github.com:qualcomm-linux/kernel-topics.git       baseline
+tech/bsp/clk               git@github.com:qualcomm-linux/kernel-topics.git       tech/bsp/clk
+tech/bsp/interconnect      git@github.com:qualcomm-linux/kernel-topics.git       tech/bsp/interconnect
+tech/mem/secure-buffer     git@github.com:qualcomm-linux/kernel-topics.git       tech/mem/secure-buffer
+tech/security/firmware-smc git@github.com:qualcomm-linux/kernel-topics.git       tech/security/firmware-smc
+tech/bsp/soc-infra         git@github.com:qualcomm-linux/kernel-topics.git       tech/bsp/soc-infra
+tech/debug/soc             git@github.com:qualcomm-linux/kernel-topics.git       tech/debug/soc
+tech/bsp/pinctrl           git@github.com:qualcomm-linux/kernel-topics.git       tech/bsp/pinctrl
+tech/bsp/remoteproc        git@github.com:qualcomm-linux/kernel-topics.git       tech/bsp/remoteproc
+tech/bus/peripherals       git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/peripherals
+tech/bus/pci/all           git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/pci/all
+tech/bus/pci/mhi           git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/pci/mhi
+tech/bus/pci/phy           git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/pci/phy
+tech/bus/pci/pwrctl        git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/pci/pwrctl
+tech/bus/usb/dwc           git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/usb/dwc
+tech/bus/usb/gadget        git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/usb/gadget
+tech/bus/usb/phy           git@github.com:qualcomm-linux/kernel-topics.git       tech/bus/usb/phy
+tech/debug/eud             git@github.com:qualcomm-linux/kernel-topics.git       tech/debug/eud
+tech/debug/hwtracing       git@github.com:qualcomm-linux/kernel-topics.git       tech/debug/hwtracing
+tech/debug/rdbg            git@github.com:qualcomm-linux/kernel-topics.git       tech/debug/rdbg
+tech/pmic/backlight        git@github.com:qualcomm-linux/kernel-topics.git       tech/pmic/backlight
+tech/pmic/mfd              git@github.com:qualcomm-linux/kernel-topics.git       tech/pmic/mfd
+tech/pmic/misc             git@github.com:qualcomm-linux/kernel-topics.git       tech/pmic/misc
+tech/pmic/regulator        git@github.com:qualcomm-linux/kernel-topics.git       tech/pmic/regulator
+tech/pmic/supply           git@github.com:qualcomm-linux/kernel-topics.git       tech/pmic/supply
+tech/mem/dma-buf           git@github.com:qualcomm-linux/kernel-topics.git       tech/mem/dma-buf
+tech/mem/iommu             git@github.com:qualcomm-linux/kernel-topics.git       tech/mem/iommu
+tech/mm/audio/all          git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/audio/all
+tech/mm/audio/soundwire    git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/audio/soundwire
+tech/mm/camss              git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/camss
+tech/mm/drm                git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/drm
+tech/mm/fastrpc            git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/fastrpc
+tech/mm/phy                git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/phy
+tech/mm/video              git@github.com:qualcomm-linux/kernel-topics.git       tech/mm/video
+tech/mproc/rpmsg           git@github.com:qualcomm-linux/kernel-topics.git       tech/mproc/rpmsg
+tech/mproc/qmi             git@github.com:qualcomm-linux/kernel-topics.git       tech/mproc/qmi
+tech/net/ath               git@github.com:qualcomm-linux/kernel-topics.git       tech/net/ath
+tech/net/eth               git@github.com:qualcomm-linux/kernel-topics.git       tech/net/eth
+tech/net/rmnet             git@github.com:qualcomm-linux/kernel-topics.git       tech/net/rmnet
+tech/net/qrtr              git@github.com:qualcomm-linux/kernel-topics.git       tech/net/qrtr
+tech/net/phy               git@github.com:qualcomm-linux/kernel-topics.git       tech/net/phy
+tech/net/bluetooth         git@github.com:qualcomm-linux/kernel-topics.git       tech/net/bluetooth
+tech/pm/opp                git@github.com:qualcomm-linux/kernel-topics.git       tech/pm/opp
+tech/pm/pmdomain           git@github.com:qualcomm-linux/kernel-topics.git       tech/pm/pmdomain
+tech/pm/power              git@github.com:qualcomm-linux/kernel-topics.git       tech/pm/power
+tech/pm/thermal            git@github.com:qualcomm-linux/kernel-topics.git       tech/pm/thermal
+tech/security/crypto       git@github.com:qualcomm-linux/kernel-topics.git       tech/security/crypto
+tech/security/fscrypt      git@github.com:qualcomm-linux/kernel-topics.git       tech/security/fscrypt
+tech/security/ice          git@github.com:qualcomm-linux/kernel-topics.git       tech/security/ice
+tech/storage/nvmem         git@github.com:qualcomm-linux/kernel-topics.git       tech/storage/nvmem
+tech/storage/phy           git@github.com:qualcomm-linux/kernel-topics.git       tech/storage/phy
+tech/storage/all           git@github.com:qualcomm-linux/kernel-topics.git       tech/storage/all
+tech/virt/gunyah           git@github.com:qualcomm-linux/kernel-topics.git       tech/virt/gunyah
+tech/all/workaround        git@github.com:qualcomm-linux/kernel-topics.git       tech/all/workaround
+tech/all/documentation     git@github.com:qualcomm-linux/kernel-topics.git       tech/all/documentation
+tech/all/dt/qcs6490        git@github.com:qualcomm-linux/kernel-topics.git       tech/all/dt/qcs6490
+tech/all/dt/qcs9100        git@github.com:qualcomm-linux/kernel-topics.git       tech/all/dt/qcs9100
+tech/all/dt/qcs8300        git@github.com:qualcomm-linux/kernel-topics.git       tech/all/dt/qcs8300
+tech/all/dt/qcs615         git@github.com:qualcomm-linux/kernel-topics.git       tech/all/dt/qcs615
+tech/all/config            git@github.com:qualcomm-linux/kernel-topics.git       tech/all/config
+```
 
 ### Contributing to Topic Branches
 TBD
