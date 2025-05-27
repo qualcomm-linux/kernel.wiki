@@ -20,7 +20,7 @@
 
 kernel changes are actually developed on topic branches that belong to [kernel-topics](https://github.com/qualcomm-linux/kernel-topics) repository. These topic branches are pulled into qcom-next to setup Qualcomm Linux kernel mainline.
 
-At each upstream kernel release
+At each upstream kernel release,
   - qcom-next-staging resets to latest upstream released -rc
   - Each topic branch is pulled onto the new -rc base and a PR is raised to qcom-next-staging
   - Once qcom-next-staging tests are clear, it is pushed to qcom-next
@@ -176,6 +176,25 @@ tech/all/dt/qcs8300        git@github.com:qualcomm-linux/kernel-topics.git      
 tech/all/dt/qcs615         git@github.com:qualcomm-linux/kernel-topics.git       tech/all/dt/qcs615
 tech/all/config            git@github.com:qualcomm-linux/kernel-topics.git       tech/all/config
 ```
+### Topic Branch Workflow
+Open kernel development is centered around topic branches. Each topic branch holds rebased patch-set that is aligned to upstream and to be consumed by qcom-next.
+Topic branches are rebased on to kernel.org master -rc tag as and when required. Primarily when,
+  - maintainer need to update/revise patchset with latest upstream submissions
+  - topic branch conflicts on merge with kernel.org master tip
+
+All development and patch submission happens on topic branches using github PR workflow.
 
 ### Contributing to Topic Branches
-TBD
+All kernel changes expected to be upstream'ed. Submit the patch to Linux kernel community before brining it to 'Qualcomm Kernel'.
+After which one can raise a PR with that change on corresponding topic branch.
+
+#### Patch Policy to be Followed
+   - All patch should be tagged with one of the prefixes in the subject line
+     | TAG      | Details  | 
+     |--------- | -------- |
+     | FROMLIST | Patch picked from Linux Kernel mailing list    |
+     | FROMGIT  | Patch picked from maintained kernel repository |
+     | UPSTREAM | Patch picked from upstream kernel repository   |
+
+   - All patches would have 'Link:' tag in commit log to point to lore archive source
+   - Patches are revised as upstream submissions progress
