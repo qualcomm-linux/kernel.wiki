@@ -105,7 +105,7 @@ kmake-image-run generate_boot_bins.sh efi --ramdisk artifacts/ramdisk.gz \
 		--output images
 ```
 
-#### Generate dtb.bin
+#### Generate dtb.bin for targets supporting devicetree
 
 ```
 kmake-image-run generate_boot_bins.sh dtb --input kobj/arch/arm64/boot/dts/qcom/qcs6490-rb3gen2.dtb \
