@@ -67,9 +67,22 @@ dpkg-deb -xv artifacts/systemd-boot-efi.deb artifacts/systemd
 
 #### Build Kernel
 
+##### Build using Upstream defconfig
+
+One can use 'arch/arm64/defconfig' to configure kernel and build using below instructions:
+
 ```
 cd linux
 kmake O=../kobj defconfig
+kmake O=../kobj -j$(nproc)
+kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
+```
+##### Build Reduced Configuration
+One can use 'arch/arm64/configs/prune.config' with base 'arch/arm64/configs/defconfig' to remove other architectures and build for Qualcomm targets with a reduced build size.
+
+```
+cd linux
+kmake O=../kobj defconfig prune.config
 kmake O=../kobj -j$(nproc)
 kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
 ```
