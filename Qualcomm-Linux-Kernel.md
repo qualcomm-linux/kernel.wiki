@@ -1,10 +1,11 @@
+### Kernel Repository
 [Qualcomm kernel](https://github.com/qualcomm-linux/kernel) repository hosts Qualcomm Linux kernel branches that support Qualcomm targets.
 
-#### Kernel Branches
+### Kernel Branches
   - [qcom-next](https://github.com/qualcomm-linux/kernel/tree/qcom-next), is the mainline branch that follows each -rc release of upstream kernel
   - [qcom-next-staging](https://github.com/qualcomm-linux/kernel/tree/qcom-next-staging), that helps prepare qcom-next
 
-#### Related Repositories
+### Related Repositories
 
 | Repository                                      | Details  | 
 | ----------------------------------------------- | -------- |
@@ -14,7 +15,7 @@
 | [kernel-checkers](https://github.com/qualcomm-linux/kernel-checkers) | Kernel checker project to run premerge (public) checks on kernel changes |
 | [automerge](https://github.com/qualcomm-linux/automerge)             | automerge tool to merge & prepare qcom-next from kernel topic branches   |
 
-#### qcom-next workflow
+### qcom-next workflow
 
 kernel changes are actually developed on topic branches that belong to [kernel-topics](https://github.com/qualcomm-linux/kernel-topics) repository. These topic branches are pulled into qcom-next to setup Qualcomm Linux kernel mainline.
 
