@@ -1,5 +1,3 @@
-## Qualcomm Linux Kernel
-
 [Qualcomm kernel](https://github.com/qualcomm-linux/kernel) repository hosts Qualcomm Linux kernel branches that support Qualcomm targets.
 
 #### Kernel Branches
