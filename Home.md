@@ -50,11 +50,13 @@ alias kmake='kmake-image-run make'
 ```
 cd ..
 git clone git@github.com:qualcomm-linux/kernel.git
+cd kernel/
 git checkout origin/qcom-next
 ```
 
 ##### Get Ramdisk
 ```
+cd ..
 mkdir artifacts
 wget -O artifacts/ramdisk.gz https://snapshots.linaro.org/member-builds/qcomlt/testimages/arm64/1379/initramfs-test-image-qemuarm64-20230321073831-1379.rootfs.cpio.gz
 ```
@@ -72,7 +74,7 @@ dpkg-deb -xv artifacts/systemd-boot-efi.deb artifacts/systemd
 One can use 'arch/arm64/defconfig' to configure kernel and build using below instructions:
 
 ```
-cd linux
+cd kernel/
 kmake O=../kobj defconfig
 kmake O=../kobj -j$(nproc)
 kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
@@ -81,7 +83,7 @@ kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
 One can use 'arch/arm64/configs/prune.config' with base 'arch/arm64/configs/defconfig' to remove other architectures and build for Qualcomm targets with a reduced build size.
 
 ```
-cd linux
+cd kernel/
 kmake O=../kobj defconfig prune.config
 kmake O=../kobj -j$(nproc)
 kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
