@@ -78,12 +78,17 @@ kmake O=../kobj defconfig
 kmake O=../kobj -j$(nproc)
 kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
 ```
-##### Build Reduced Configuration
-One can use 'arch/arm64/configs/prune.config' with base 'arch/arm64/configs/defconfig' to remove other architectures and build for Qualcomm targets with a reduced build size.
-
+##### Other Configuration Fragments
+Few other configuration fragments are maintained to give desired build,
+- `arch/arm64/configs/prune.config`, removes unwanted ARCHs and other CONFIGs to save build time
+- `arch/arm64/configs/qcom.config`, enables qcom specific CONFIGs that upstream may not accept
+- `kernel/configs/debug.config`, reuse generic kernel debug config to produce a debug-able build
+ 
 ```
 cd kernel/
-kmake O=../kobj defconfig prune.config
+
+./scripts/kconfig/merge_config.sh -m -O ../kobj arch/arm64/configs/defconfig arch/arm64/configs/prune.config arch/arm64/configs/qcom.config kernel/configs/debug.config
+kmake O=../kobj olddefconfig
 kmake O=../kobj -j$(nproc)
 kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
 ```
@@ -92,7 +97,6 @@ kmake O=../kobj -j$(nproc) dir-pkg INSTALL_MOD_STRIP=1
 ```
 (cd ../kobj/tar-install ; find lib/modules | cpio -o -H newc -R +0:+0 | gzip -9 >> ../../artifacts/ramdisk.gz)
 ```
-
 
 #### Generate efi.bin for boot/ESP partition
 
